@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="إنجاز" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>إنجاز | أرشيف التوجيه الطلابي - مدرسة القاسم بن محمد بن أبي بكر الثانوية</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-900: #0b1f36;
+      --navy-800: #112d4e;
+      --navy-700: #1b426d;
+      --emerald-600: #0e7c66;
+      --emerald-500: #10967b;
+      --emerald-100: #e6f5f1;
+    }
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background-color: #f4f7fa;
+      color: #1e293b;
+      min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, label, select, input, textarea {
+      touch-action: manipulation;
+    }
+    input[type="date"], select {
+      -webkit-appearance: none;
+      appearance: none;
+      min-height: 44px;
+    }
+    @media (max-width: 768px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+    .ios-scroll {
+      -webkit-overflow-scrolling: touch;
+    }
+    .safe-top {
+      padding-top: env(safe-area-inset-top);
+    }
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-btn.active {
+      background-color: var(--emerald-600);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(14, 124, 102, 0.25);
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 41, 66, 0.1);
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      #print-area {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+    .print-only {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation & School Header -->
+  <header class="bg-[#0b1f36] text-white shadow-lg sticky top-0 z-40 no-print safe-top">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- School Name Bar -->
+      <div class="py-2 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-emerald-200">
+        <div class="flex items-center gap-2">
+          <i data-lucide="school" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+          <span class="font-semibold text-white">مدرسة القاسم بن محمد بن أبي بكر الثانوية</span>
+          <span class="hidden sm:inline text-white/40">|</span>
+          <span class="hidden sm:inline text-slate-300">إدارة التوجيه الطلابي</span>
+          <span class="hidden md:inline text-white/40">|</span>
+          <span class="hidden md:inline text-emerald-200">مدير المدرسة: حسن بن حسين الهاجري</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="storage-badge" class="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full text-xs text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            محفوظ تلقائياً
+          </span>
+        </div>
+      </div>
+
+      <!-- Main Nav -->
+      <div class="py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" id="brand-home-btn">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#10967b] to-[#0a5c4b] flex items-center justify-center shadow-md border border-emerald-400/30">
+            <i data-lucide="award" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-none">إنجاز</h1>
+            <p class="text-xs text-slate-300 mt-0.5">أرشيف إنجازات التوجيه الطلابي</p>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 sm:pb-0 ios-scroll">
+          <button type="button" data-view="dashboard" class="nav-btn active flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>الرئيسية</span>
+          </button>
+          <button type="button" data-view="add" class="nav-btn flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition whitespace-nowrap">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>إضافة إنجاز</span>
+          </button>
+          <button type="button" data-view="archive" class="nav-btn flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition whitespace-nowrap">
+            <i data-lucide="folder-archive" class="w-4 h-4"></i>
+            <span>الأرشيف والبحث</span>
+          </button>
+          <button type="button" data-view="annual-report" class="nav-btn flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition whitespace-nowrap">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>التقرير الختامي</span>
+          </button>
+          <button type="button" id="open-drive-modal-btn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-emerald-300 transition whitespace-nowrap">
+            <i data-lucide="hard-drive" class="w-4 h-4"></i>
+            <span class="hidden md:inline">البريد و Drive</span>
+            <span class="md:hidden">Drive</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 no-print">
+
+    <!-- Sample Data Banner -->
+    <div id="sample-banner" class="hidden mb-6 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <i data-lucide="info" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-amber-900">توجد بيانات تجريبية للمعاينة</p>
+          <p class="text-xs text-amber-700">يمكنك استكشاف الموقع والتقارير الآن، أو مسح البيانات التجريبية والبدء بإدخال إنجازات المدرسة الفعلية.</p>
+        </div>
+      </div>
+      <button type="button" id="clear-sample-btn" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl transition">
+        مسح البيانات التجريبية
+      </button>
+    </div>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- Welcome Banner -->
+      <div class="bg-gradient-to-l from-[#0b1f36] via-[#112d4e] to-[#0e7c66] rounded-2xl p-6 text-white shadow-md flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-emerald-200 text-xs font-semibold mb-2">العام الدراسي الحالي</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">لوحة إنجازات التوجيه الطلابي</h2>
+          <p class="text-slate-200 text-sm mt-1">سجل إلكتروني موثق لبرامج ومبادرات مدرسة القاسم بن محمد بن أبي بكر الثانوية</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" id="dash-add-btn" class="flex items-center gap-2 bg-[#10967b] hover:bg-[#0e7c66] text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>إضافة إنجاز جديد</span>
+          </button>
+          <button type="button" id="dash-drive-btn" class="flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition">
+            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+            <span>حفظ نسخة في Drive</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-hover">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs sm:text-sm font-bold text-slate-500">إجمالي الإنجازات</span>
+            <div class="w-10 h-10 rounded-xl bg-[#0b1f36]/10 text-[#0b1f36] flex items-center justify-center">
+              <i data-lucide="trophy" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div id="kpi-total-achievements" class="text-3xl font-extrabold text-[#0b1f36]">0</div>
+          <p class="text-xs text-slate-400 mt-1">مبادرة ونشاط موثق</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-hover">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs sm:text-sm font-bold text-slate-500">إجمالي المستفيدين</span>
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#0e7c66] flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div id="kpi-total-beneficiaries" class="text-3xl font-extrabold text-[#0e7c66]">0</div>
+          <p class="text-xs text-slate-400 mt-1">طالب مستفيد</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-hover">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs sm:text-sm font-bold text-slate-500">البرامج المنفذة</span>
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div id="kpi-total-programs" class="text-3xl font-extrabold text-[#112d4e]">0</div>
+          <p class="text-xs text-slate-400 mt-1">برنامج توجيهي</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-hover">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs sm:text-sm font-bold text-slate-500">الصور الموثقة</span>
+            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center">
+              <i data-lucide="images" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div id="kpi-total-photos" class="text-3xl font-extrabold text-teal-800">0</div>
+          <p class="text-xs text-slate-400 mt-1">صورة مرفقة بالتقارير</p>
+        </div>
+      </div>
+
+      <!-- Chart + Recent Achievements -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-[#0b1f36]">إحصائية البرامج والمستفيدين حسب الشهر</h3>
+              <p class="text-xs text-slate-500">توزيع النشاط التوجيهي خلال العام الدراسي</p>
+            </div>
+          </div>
+          <div class="relative h-72">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-[#0b1f36]">المرشدون والموجهون</h3>
+              <p class="text-xs text-slate-500">مشاركات فريق التوجيه الطلابي</p>
+            </div>
+            <i data-lucide="user-check" class="w-5 h-5 text-[#0e7c66]"></i>
+          </div>
+          <div id="counselor-stats-list" class="space-y-3 flex-1 overflow-y-auto max-h-64"></div>
+        </div>
+      </div>
+
+      <!-- Latest 3 Achievements -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-extrabold text-[#0b1f36]">أحدث الإنجازات المضافة</h3>
+          <button type="button" id="dash-view-all-btn" class="text-xs font-bold text-[#0e7c66] hover:underline flex items-center gap-1">
+            <span>عرض الأرشيف بالكامل</span>
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div id="recent-achievements-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ADD / EDIT ACHIEVEMENT -->
+    <section id="view-add" class="hidden max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="bg-[#0b1f36] px-6 py-5 text-white flex items-center justify-between">
+          <div>
+            <h2 id="form-title" class="text-xl font-extrabold">إضافة إنجاز جديد</h2>
+            <p class="text-xs text-slate-300 mt-1">وثّق بيانات البرنامج وأرفق من 3 إلى 4 صور لحفظه في الأرشيف</p>
+          </div>
+          <button type="button" id="cancel-edit-btn" class="hidden px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition">
+            إلغاء التعديل
+          </button>
+        </div>
+
+        <form id="achievement-form" class="p-6 space-y-5">
+          <input type="hidden" id="edit-id" value="" />
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="md:col-span-2">
+              <label for="input-title" class="block text-sm font-bold text-[#0b1f36] mb-1.5">
+                اسم البرنامج أو المبادرة <span class="text-red-500">*</span>
+              </label>
+              <input type="text" id="input-title" required placeholder="مثال: الأسبوع التمهيدي لطلاب الصف الأول الثانوي"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0e7c66] focus:ring-2 focus:ring-[#0e7c66]/20 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label for="input-date" class="block text-sm font-bold text-[#0b1f36] mb-1.5">
+                التاريخ <span class="text-red-500">*</span>
+              </label>
+              <input type="date" id="input-date" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0e7c66] focus:ring-2 focus:ring-[#0e7c66]/20 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label for="input-day" class="block text-sm font-bold text-[#0b1f36] mb-1.5">
+                اليوم <span class="text-red-500">*</span>
+              </label>
+              <select id="input-day" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0e7c66] focus:ring-2 focus:ring-[#0e7c66]/20 outline-none text-sm bg-white">
+                <option value="الأحد">الأحد</option>
+                <option value="الإثنين">الإثنين</option>
+                <option value="الثلاثاء">الثلاثاء</option>
+                <option value="الأربعاء">الأربعاء</option>
+                <option value="الخميس">الخميس</option>
+                <option value="الجمعة">الجمعة</option>
+                <option value="السبت">السبت</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="input-beneficiaries" class="block text-sm font-bold text-[#0b1f36] mb-1.5">
+                عدد الطلاب المستفيدين <span class="text-red-500">*</span>
+              </label>
+              <input type="number" id="input-beneficiaries" min="0" required placeholder="مثال: 180"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0e7c66] focus:ring-2 focus:ring-[#0e7c66]/20 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label for="input-counselor-select" class="block text-sm font-bold text-[#0b1f36] mb-1.5">
+                اسم المنفذ أو الموجه الطلابي
+              </label>
+              <div class="flex gap-2">
+                <select id="input-counselor-select"
+                  class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0e7c66] focus:ring-2 focus:ring-[#0e7c66]/20 outline-none text-sm bg-white">
+                  <option value="">— اختر الموجه الطلابي —</option>
+                </select>
+                <button type="button" id="toggle-new-counselor-btn" title="إضافة اسم موجه جديد"
+                  class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0b1f36] text-xs font-bold transition whitespace-nowrap">
+                  + اسم جديد
+                </button>
+              </div>
+              <input type="text" id="input-counselor-custom" placeholder="اكتب اسم الموجه الطلابي هنا..."
+                class="hidden mt-2 w-full px-4 py-2 rounded-xl border border-emerald-400 focus:ring-2 focus:ring-[#0e7c66]/20 outline-none text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label for="input-objectives" class="block text-sm font-bold text-[#0b1f36] mb-1.5">
+              أهداف البرنامج <span class="text-red-500">*</span>
+            </label>
+            <textarea id="input-objectives" rows="3" required placeholder="اكتب أهداف البرنامج (كل هدف في سطر)..."
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0e7c66] focus:ring-2 focus:ring-[#0e7c66]/20 outline-none text-sm"></textarea>
+          </div>
+
+          <div>
+            <label for="input-description" class="block text-sm font-bold text-[#0b1f36] mb-1.5">
+              وصف مختصر لما تم تنفيذه <span class="text-red-500">*</span>
+            </label>
+            <textarea id="input-description" rows="3" required placeholder="اشرح باختصار آلية التنفيذ والفعاليات التي تمت..."
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0e7c66] focus:ring-2 focus:ring-[#0e7c66]/20 outline-none text-sm"></textarea>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-sm font-bold text-[#0b1f36]">
+                صور البرنامج (يُفضّل 3 إلى 4 صور)
+              </label>
+              <span id="photo-count-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0 / 4 صور</span>
+            </div>
+
+            <label for="input-photos"
+              class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-[#0e7c66] rounded-2xl p-6 cursor-pointer bg-slate-50/70 hover:bg-emerald-50/40 transition">
+              <i data-lucide="image-plus" class="w-8 h-8 text-[#0e7c66] mb-2"></i>
+              <span class="text-sm font-bold text-[#0b1f36]">اضغط لاختيار الصور (حتى 4 صور)</span>
+              <span class="text-xs text-slate-500 mt-1">يتم ضغط الصور تلقائياً لتسريع الحفظ والنسخ الاحتياطي</span>
+              <input type="file" id="input-photos" accept="image/*" multiple class="hidden" />
+            </label>
+
+            <div id="photo-preview-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3"></div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-end gap-3">
+            <button type="button" id="reset-form-btn" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-bold transition">
+              إعادة تعيين
+            </button>
+            <button type="submit" id="save-achievement-btn" class="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0e7c66] hover:bg-[#0b6654] text-white text-sm font-bold shadow transition">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              <span>حفظ الإنجاز في الأرشيف</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ARCHIVE & SEARCH -->
+    <section id="view-archive" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#0b1f36]">أرشيف الإنجازات والبحث</h2>
+            <p class="text-xs text-slate-500">تصفح البرامج، ابحث بالاسم أو الشهر، واطبع تقرير أي إنجاز بصيغة PDF</p>
+          </div>
+          <span id="archive-count-pill" class="px-3 py-1 rounded-full bg-emerald-100 text-[#0e7c66] text-xs font-bold">0 إنجاز</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-3"></i>
+            <input type="text" id="filter-search" placeholder="ابحث باسم البرنامج..."
+              class="w-full pr-10 pl-3 py-2 rounded-xl border border-slate-300 focus:border-[#0e7c66] outline-none text-sm" />
+          </div>
+
+          <select id="filter-month" class="px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0e7c66] outline-none text-sm bg-white">
+            <option value="">كل الأشهر</option>
+          </select>
+
+          <input type="date" id="filter-date" title="تصفية بتاريخ محدد"
+            class="px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0e7c66] outline-none text-sm" />
+
+          <div class="flex gap-2">
+            <select id="filter-counselor" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0e7c66] outline-none text-sm bg-white">
+              <option value="">كل الموجهين</option>
+            </select>
+            <button type="button" id="clear-filters-btn" title="مسح الفلاتر" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+              مسح
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="archive-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- VIEW 4: ANNUAL FINAL REPORT -->
+    <section id="view-annual-report" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#0b1f36]">التقرير الختامي لإنجازات العام الدراسي</h2>
+          <p class="text-xs text-slate-500">معاينة شاملة وجاهزة للطباعة أو الحفظ بصيغة PDF لجميع برامج التوجيه الطلابي</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="email-annual-btn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0e7c66] hover:bg-[#0b6654] text-white text-sm font-bold shadow transition">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span>إرسال للإيميل</span>
+          </button>
+          <button type="button" id="download-annual-btn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0b1f36] text-sm font-bold transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>تنزيل التقرير</span>
+          </button>
+          <button type="button" id="print-annual-btn" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0b1f36] hover:bg-[#112d4e] text-white text-sm font-bold shadow transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>طباعة / حفظ التقرير PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="annual-report-preview" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm"></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: Official On-Screen Report Preview -->
+  <div id="report-preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-[#0b1f36] text-white px-5 py-3.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-check" class="w-5 h-5 text-emerald-400"></i>
+          <h3 class="text-base font-extrabold">معاينة التقرير الرسمي</h3>
+        </div>
+        <button type="button" id="close-report-preview-modal" class="p-1.5 rounded-lg hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="report-preview-body" class="p-4 sm:p-8 overflow-y-auto flex-1 bg-slate-100 ios-scroll">
+        <div id="report-preview-paper" class="bg-white max-w-3xl mx-auto p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200"></div>
+      </div>
+      <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="report-email-btn" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0e7c66] hover:bg-[#0b6654] text-white text-xs font-bold transition">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span>إرسال للإيميل</span>
+          </button>
+          <button type="button" id="report-drive-save-btn" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-300 hover:bg-emerald-100 text-[#0e7c66] text-xs font-bold transition">
+            <i data-lucide="folder-up" class="w-4 h-4"></i>
+            <span>حفظ في مجلد القاسم (Drive)</span>
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="report-download-btn" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-[#0b1f36] text-xs font-bold transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>تنزيل التقرير للطباعة</span>
+          </button>
+          <button type="button" id="report-print-btn" class="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#0b1f36] hover:bg-[#112d4e] text-white text-xs font-bold transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>طباعة / حفظ PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Area -->
+  <div id="print-area" class="print-only p-6"></div>
+
+  <!-- MODAL: View Achievement Details & Gallery -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-[#0b1f36] text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="modal-title" class="text-lg font-extrabold truncate">تفاصيل الإنجاز</h3>
+        <button type="button" id="close-detail-modal" class="p-1.5 rounded-lg hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-5 flex-1 ios-scroll"></div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-2">
+          <button type="button" id="modal-edit-btn" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold transition">
+            <i data-lucide="edit-3" class="w-4 h-4"></i>
+            <span>تعديل</span>
+          </button>
+          <button type="button" id="modal-delete-btn" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 text-xs font-bold transition">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>حذف</span>
+          </button>
+        </div>
+        <button type="button" id="modal-print-btn" class="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#0e7c66] hover:bg-[#0b6654] text-white text-xs font-bold transition">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>عرض التقرير / PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Google Drive Backup & Restore -->
+  <div id="drive-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="bg-[#0b1f36] text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="mail" class="w-5 h-5 text-emerald-400"></i>
+          <h3 class="text-base font-extrabold">ربط البريد الإلكتروني و Google Drive</h3>
+        </div>
+        <button type="button" id="close-drive-modal" class="p-1.5 rounded-lg hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 text-sm max-h-[80vh] overflow-y-auto ios-scroll">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <h4 class="text-xs font-extrabold text-[#0b1f36]">إعدادات البريد الإلكتروني لإرسال التقارير</h4>
+          <div>
+            <label for="setting-school-email" class="block text-xs font-bold text-slate-600 mb-1">بريد المدرسة / القاسم المعتمد</label>
+            <input type="email" id="setting-school-email" dir="ltr" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" placeholder="Alqasim.ss.2020@gmail.com" />
+          </div>
+          <div>
+            <label for="setting-primary-email" class="block text-xs font-bold text-slate-600 mb-1">بريد إضافي (اختياري)</label>
+            <input type="email" id="setting-primary-email" dir="ltr" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" placeholder="أدخل بريداً إضافياً عند الحاجة..." />
+          </div>
+          <button type="button" id="save-email-settings-btn" class="w-full py-2 rounded-lg bg-[#0b1f36] hover:bg-[#112d4e] text-white text-xs font-bold transition">
+            حفظ إعدادات البريد
+          </button>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2.5 text-xs text-emerald-900">
+          <p class="font-extrabold text-[#0b1f36]">الحفظ التلقائي في مجلد Google Drive الخاص بـ Alqasim.ss.2020@gmail.com</p>
+          <p class="leading-relaxed">لإنشاء مجلد باسم <strong>«أرشيف إنجاز - التوجيه الطلابي»</strong> داخل حساب المدرسة وحفظ التقارير فيه تلقائياً، انسخ كود الربط ونفّذه مرة واحدة في <strong>script.google.com</strong> من حساب القاسم، ثم الصق رابط النشر هنا:</p>
+          <input type="url" id="setting-drive-webhook" dir="ltr" class="w-full px-3 py-2 rounded-lg border border-emerald-300 text-sm bg-white" placeholder="https://script.google.com/macros/s/.../exec" />
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="copy-apps-script-btn" class="flex-1 py-2 px-3 rounded-lg bg-white border border-emerald-400 text-[#0e7c66] font-bold hover:bg-emerald-100 transition">
+              نسخ كود إنشاء المجلد (Apps Script)
+            </button>
+            <button type="button" id="save-drive-webhook-btn" class="py-2 px-4 rounded-lg bg-[#0e7c66] text-white font-bold hover:bg-[#0b6654] transition">
+              حفظ الرابط
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <button type="button" id="export-backup-btn" class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0e7c66] hover:bg-[#0b6654] text-white font-bold transition shadow-sm">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>تصدير نسخة احتياطية كاملة (لرفعها على Google Drive)</span>
+          </button>
+
+          <label for="import-backup-input" class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 border-dashed border-[#0b1f36]/30 hover:border-[#0e7c66] text-[#0b1f36] font-bold cursor-pointer hover:bg-slate-50 transition">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            <span>استيراد / استعادة نسخة احتياطية من Drive</span>
+            <input type="file" id="import-backup-input" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+
+        <p class="text-xs text-slate-400 text-center">يشمل ملف النسخة الاحتياطية كافة البرامج والصور وأسماء الموجهين.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm Delete -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mx-auto">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <div class="text-center">
+        <h3 class="text-base font-extrabold text-[#0b1f36]" id="confirm-title">تأكيد الحذف</h3>
+        <p class="text-xs text-slate-500 mt-1" id="confirm-msg">هل أنت متأكد من حذف هذا الإنجاز؟ لا يمكن التراجع عن هذه الخطوة.</p>
+      </div>
+      <div class="flex gap-2.5 pt-2">
+        <button type="button" id="confirm-cancel-btn" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 transition">إلغاء</button>
+        <button type="button" id="confirm-ok-btn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition">نعم، احذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-5 z-50 bg-[#0b1f36] text-white px-4 py-3 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 no-print">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">تمت العملية بنجاح</span>
+  </div>
+
+  <script>
+    const DB_NAME = 'InjazCounselingDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'achievements';
+    const LS_KEY = 'injaz_counseling_fallback_v1';
+    const LS_COUNSELORS_KEY = 'injaz_counselors_v1';
+    const LS_EMAILS_KEY = 'injaz_emails_v1';
+    let emailSettings = { primary: '', school: 'Alqasim.ss.2020@gmail.com', driveWebhook: '' };
+    let activeReportId = null;
+
+    let db = null;
+    let achievements = [];
+    let counselors = ['بدر محمد الغامدي', 'عادل سعيد الغامدي', 'سعيد محمد الشمراني'];
+    let currentFormPhotos = [];
+    let activeDetailId = null;
+    let pendingConfirmAction = null;
+    let monthlyChartInstance = null;
+
+    function createSvgPlaceholder(title, bg1, bg2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+        <rect width="800" height="500" fill="url(#g)"/>
+        <circle cx="680" cy="110" r="90" fill="rgba(255,255,255,0.08)"/>
+        <circle cx="130" cy="400" r="120" fill="rgba(255,255,255,0.06)"/>
+        <text x="400" y="235" text-anchor="middle" fill="#ffffff" font-family="Tahoma, sans-serif" font-size="34" font-weight="bold">${title}</text>
+        <text x="400" y="285" text-anchor="middle" fill="#cbd5e1" font-family="Tahoma, sans-serif" font-size="20">مدرسة القاسم بن محمد بن أبي بكر الثانوية</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const SAMPLE_DATA = [
+      {
+        id: 'sample-1',
+        isSample: true,
+        title: 'الأسبوع التمهيدي والتهيئة الإرشادية للطلاب المستجدين',
+        date: '2026-09-06',
+        day: 'الأحد',
+        beneficiaries: 210,
+        counselor: 'بدر محمد الغامدي',
+        objectives: 'تهيئة طلاب الصف الأول الثانوي نفسياً وتربوياً\nتعريف الطلاب بأنظمة المدرسة ولائحة السلوك والمواظبة\nبناء علاقة إيجابية بين الطالب والموجه الطلابي',
+        description: 'تم استقبال الطلاب المستجدين وتوزيع الحقائب الإرشادية، وتقديم عرض تعريفي عن مسارات المرحلة الثانوية والخدمات التي يقدمها التوجيه الطلابي.',
+        photos: [
+          createSvgPlaceholder('استقبال الطلاب المستجدين', '#0b1f36', '#0e7c66'),
+          createSvgPlaceholder('اللقاء التعريفي بالمسارات', '#112d4e', '#10967b'),
+          createSvgPlaceholder('توزيع المطويات الإرشادية', '#1b426d', '#0a5c4b')
+        ],
+        createdAt: Date.now() - 86400000 * 10
+      },
+      {
+        id: 'sample-2',
+        isSample: true,
+        title: 'برنامج التوجيه المهني واختيار التخصص الجامعي',
+        date: '2026-10-14',
+        day: 'الأربعاء',
+        beneficiaries: 165,
+        counselor: 'عادل سعيد الغامدي',
+        objectives: 'مساعدة طلاب الصف الثالث الثانوي على اكتشاف ميولهم المهنية\nالتعريف باختبارات القدرات والتحصيلي ومتطلبات القبول الجامعي\nاستضافة مختصين للإجابة عن استفسارات الطلاب',
+        description: 'نفّذ فريق التوجيه الطلابي ورشة عمل تفاعلية لطلاب الصف الثالث الثانوي تضمنت مقياس الميول المهنية وجلسة حوارية حول التخصصات المطلوبة في سوق العمل.',
+        photos: [
+          createSvgPlaceholder('ورشة التوجيه المهني', '#0e7c66', '#0b1f36'),
+          createSvgPlaceholder('تطبيق مقياس الميول', '#10967b', '#112d4e'),
+          createSvgPlaceholder('الحوار المفتوح مع الطلاب', '#0a5c4b', '#1b426d')
+        ],
+        createdAt: Date.now() - 86400000 * 5
+      }
+    ];
+
+    function openDB() {
+      return new Promise((resolve) => {
+        if (!('indexedDB' in window)) {
+          resolve(null);
+          return;
+        }
+        try {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains(STORE_NAME)) {
+              database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function loadAllData() {
+      try {
+        const savedCounselors = localStorage.getItem(LS_COUNSELORS_KEY);
+        if (savedCounselors) {
+          const parsed = JSON.parse(savedCounselors);
+          if (Array.isArray(parsed) && parsed.length) {
+            const legacy = new Set(['أ. خالد العتيبي', 'أ. فهد الدوسري', 'أ. سعد القحطاني']);
+            const customOnes = parsed.filter((n) => !legacy.has(n));
+            counselors = [...new Set([...counselors, ...customOnes])];
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const savedEmails = localStorage.getItem(LS_EMAILS_KEY);
+        if (savedEmails) {
+          const ep = JSON.parse(savedEmails);
+          if (ep && typeof ep === 'object') {
+            emailSettings = {
+              primary: (ep.primary && ep.primary !== 'adelsa85@gmail.com') ? ep.primary : '',
+              school: ep.school || 'Alqasim.ss.2020@gmail.com',
+              driveWebhook: ep.driveWebhook || ''
+            };
+          }
+        }
+      } catch (e) {}
+
+      db = await openDB();
+      if (db) {
+        achievements = await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const store = tx.objectStore(STORE_NAME);
+            const req = store.getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve([]);
+          } catch (e) {
+            resolve([]);
+          }
+        });
+      } else {
+        try {
+          const raw = localStorage.getItem(LS_KEY);
+          achievements = raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          achievements = [];
+        }
+      }
+
+      if (achievements.length === 0) {
+        const initializedFlag = (() => {
+          try { return localStorage.getItem('injaz_initialized_v1'); } catch (e) { return null; }
+        })();
+        if (!initializedFlag) {
+          achievements = [...SAMPLE_DATA];
+          await persistAll();
+          try { localStorage.setItem('injaz_initialized_v1', '1'); } catch (e) {}
+        }
+      }
+    }
+
+    async function persistItem(item) {
+      if (db) {
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(item);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) { resolve(); }
+        });
+      }
+      saveFallback();
+    }
+
+    async function removeItemFromDB(id) {
+      if (db) {
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).delete(id);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) { resolve(); }
+        });
+      }
+      saveFallback();
+    }
+
+    async function persistAll() {
+      if (db) {
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            const store = tx.objectStore(STORE_NAME);
+            store.clear();
+            achievements.forEach((a) => store.put(a));
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) { resolve(); }
+        });
+      }
+      saveFallback();
+    }
+
+    function saveFallback() {
+      try {
+        localStorage.setItem(LS_COUNSELORS_KEY, JSON.stringify(counselors));
+        if (!db) localStorage.setItem(LS_KEY, JSON.stringify(achievements));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getArabicDayFromDate(dateStr) {
+      if (!dateStr) return 'الأحد';
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3) return 'الأحد';
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      return days[d.getDay()] || 'الأحد';
+    }
+
+    function getArabicMonthLabel(dateStr) {
+      if (!dateStr) return '';
+      const [y, m] = dateStr.split('-');
+      const months = {
+        '01': 'يناير', '02': 'فبراير', '03': 'مارس', '04': 'أبريل',
+        '05': 'مايو', '06': 'يونيو', '07': 'يوليو', '08': 'أغسطس',
+        '09': 'سبتمبر', '10': 'أكتوبر', '11': 'نوفمبر', '12': 'ديسمبر'
+      };
+      return `${months[m] || m} ${y}`;
+    }
+
+    function compressImage(file, maxWidth = 1000, quality = 0.78) {
+      return new Promise((resolve) => {
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const out = canvas.toDataURL('image/jpeg', quality);
+            URL.revokeObjectURL(objUrl);
+            resolve(out);
+          } catch (err) {
+            URL.revokeObjectURL(objUrl);
+            const reader = new FileReader();
+            reader.onload = (ev) => resolve(ev.target.result);
+            reader.readAsDataURL(file);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objUrl);
+          const reader = new FileReader();
+          reader.onload = (ev) => resolve(ev.target.result);
+          reader.readAsDataURL(file);
+        };
+        img.src = objUrl;
+      });
+    }
+
+    function switchView(viewName) {
+      ['dashboard', 'add', 'archive', 'annual-report'].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+      });
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isActive = btn.dataset.view === viewName;
+        btn.classList.toggle('active', isActive);
+        if (!isActive) {
+          btn.classList.add('text-slate-200');
+        } else {
+          btn.classList.remove('text-slate-200');
+        }
+      });
+
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'archive') renderArchive();
+      if (viewName === 'annual-report') renderAnnualReport();
+      if (viewName === 'add') populateCounselorSelect();
+    }
+
+    function renderDashboard() {
+      const sorted = [...achievements].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const hasSample = achievements.some((a) => a.isSample);
+      document.getElementById('sample-banner').classList.toggle('hidden', !hasSample);
+
+      const totalAchievements = achievements.length;
+      const totalBeneficiaries = achievements.reduce((sum, a) => sum + (Number(a.beneficiaries) || 0), 0);
+      const totalPhotos = achievements.reduce((sum, a) => sum + (Array.isArray(a.photos) ? a.photos.length : 0), 0);
+
+      document.getElementById('kpi-total-achievements').textContent = totalAchievements.toLocaleString('ar-SA');
+      document.getElementById('kpi-total-beneficiaries').textContent = totalBeneficiaries.toLocaleString('ar-SA');
+      document.getElementById('kpi-total-programs').textContent = totalAchievements.toLocaleString('ar-SA');
+      document.getElementById('kpi-total-photos').textContent = totalPhotos.toLocaleString('ar-SA');
+
+      const counselorMap = {};
+      achievements.forEach((a) => {
+        const name = a.counselor && a.counselor.trim() ? a.counselor.trim() : 'غير محدد';
+        if (!counselorMap[name]) counselorMap[name] = { count: 0, students: 0 };
+        counselorMap[name].count += 1;
+        counselorMap[name].students += (Number(a.beneficiaries) || 0);
+      });
+
+      const counselorListEl = document.getElementById('counselor-stats-list');
+      const entries = Object.entries(counselorMap).sort((a, b) => b[1].count - a[1].count);
+      if (entries.length === 0) {
+        counselorListEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">لا توجد مشاركات مسجلة بعد</p>`;
+      } else {
+        counselorListEl.innerHTML = entries.map(([name, st]) => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div>
+              <p class="text-sm font-bold text-[#0b1f36]">${escapeHtml(name)}</p>
+              <p class="text-xs text-slate-500">${st.students} طالب مستفيد</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-[#0e7c66] text-xs font-extrabold">${st.count} برنامج</span>
+          </div>
+        `).join('');
+      }
+
+      const recentGrid = document.getElementById('recent-achievements-grid');
+      if (sorted.length === 0) {
+        recentGrid.innerHTML = `
+          <div class="col-span-full text-center py-10 text-slate-400 text-sm">
+            لم يتم إضافة أي إنجاز بعد. اضغط على «إضافة إنجاز جديد» للبدء.
+          </div>`;
+      } else {
+        recentGrid.innerHTML = sorted.slice(0, 3).map((a) => buildCardHTML(a)).join('');
+      }
+
+      renderMonthlyChart(sorted);
+      lucide.createIcons();
+    }
+
+    function renderMonthlyChart(data) {
+      const ctx = document.getElementById('monthlyChart').getContext('2d');
+      const monthBuckets = {};
+      data.forEach((a) => {
+        if (!a.date) return;
+        const ym = a.date.slice(0, 7);
+        if (!monthBuckets[ym]) monthBuckets[ym] = { count: 0, students: 0 };
+        monthBuckets[ym].count += 1;
+        monthBuckets[ym].students += (Number(a.beneficiaries) || 0);
+      });
+      const sortedKeys = Object.keys(monthBuckets).sort();
+      const labels = sortedKeys.length ? sortedKeys.map((k) => getArabicMonthLabel(k + '-01')) : ['لا توجد بيانات'];
+      const counts = sortedKeys.length ? sortedKeys.map((k) => monthBuckets[k].count) : [0];
+      const students = sortedKeys.length ? sortedKeys.map((k) => monthBuckets[k].students) : [0];
+
+      if (monthlyChartInstance) monthlyChartInstance.destroy();
+      monthlyChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'عدد البرامج',
+              data: counts,
+              backgroundColor: '#0b1f36',
+              borderRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              label: 'الطلاب المستفيدون',
+              data: students,
+              backgroundColor: '#10967b',
+              borderRadius: 6,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { family: 'Cairo' } } }
+          },
+          scales: {
+            y: { beginAtZero: true, position: 'right', ticks: { stepSize: 1, font: { family: 'Cairo' } } },
+            y1: { beginAtZero: true, position: 'left', grid: { drawOnChartArea: false }, ticks: { font: { family: 'Cairo' } } },
+            x: { ticks: { font: { family: 'Cairo' } } }
+          }
+        }
+      });
+    }
+
+    function buildCardHTML(a) {
+      const cover = (a.photos && a.photos.length) ? a.photos[0] : createSvgPlaceholder(a.title, '#0b1f36', '#0e7c66');
+      const photoCount = a.photos ? a.photos.length : 0;
+      return `
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col card-hover">
+          <div class="relative h-44 bg-slate-100 overflow-hidden cursor-pointer" data-open-id="${escapeHtml(a.id)}">
+            <img src="${cover}" alt="${escapeHtml(a.title)}" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/70 text-white text-xs font-bold flex items-center gap-1">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i> ${photoCount}
+            </span>
+            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-white/90 text-[#0b1f36] text-xs font-bold shadow-sm">
+              ${escapeHtml(a.day)} - ${escapeHtml(a.date)}
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <h4 class="font-extrabold text-[#0b1f36] text-base line-clamp-2 mb-1.5 cursor-pointer hover:text-[#0e7c66]" data-open-id="${escapeHtml(a.id)}">
+              ${escapeHtml(a.title)}
+            </h4>
+            <p class="text-xs text-slate-600 line-clamp-2 mb-3 flex-1">${escapeHtml(a.description)}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs">
+              <span class="text-[#0e7c66] font-bold flex items-center gap-1">
+                <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                ${Number(a.beneficiaries || 0)} مستفيد
+              </span>
+              <span class="text-slate-500 truncate max-w-[140px]">${escapeHtml(a.counselor || 'غير محدد')}</span>
+            </div>
+            <div class="flex items-center gap-2 mt-3 pt-2 border-t border-slate-100">
+              <button type="button" data-open-id="${escapeHtml(a.id)}" class="flex-1 py-1.5 rounded-lg bg-[#0b1f36] hover:bg-[#112d4e] text-white text-xs font-bold transition">
+                التفاصيل
+              </button>
+              <button type="button" data-report-id="${escapeHtml(a.id)}" class="flex-1 py-1.5 rounded-lg bg-[#0e7c66] hover:bg-[#0b6654] text-white text-xs font-bold transition">
+                عرض التقرير
+              </button>
+              <button type="button" data-edit-id="${escapeHtml(a.id)}" title="تعديل" class="p-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 transition">
+                <i data-lucide="edit-3" class="w-4 h-4"></i>
+              </button>
+              <button type="button" data-delete-id="${escapeHtml(a.id)}" title="حذف" class="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function populateFilterDropdowns() {
+      const monthSelect = document.getElementById('filter-month');
+      const currentMonth = monthSelect.value;
+      const months = [...new Set(achievements.map((a) => (a.date || '').slice(0, 7)).filter(Boolean))].sort().reverse();
+      monthSelect.innerHTML = '<option value="">كل الأشهر</option>' +
+        months.map((m) => `<option value="${m}">${getArabicMonthLabel(m + '-01')}</option>`).join('');
+      monthSelect.value = currentMonth;
+
+      const counselorSelect = document.getElementById('filter-counselor');
+      const currentCounselor = counselorSelect.value;
+      const names = [...new Set(achievements.map((a) => a.counselor).filter(Boolean))];
+      counselorSelect.innerHTML = '<option value="">كل الموجهين</option>' +
+        names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+      counselorSelect.value = currentCounselor;
+    }
+
+    function renderArchive() {
+      populateFilterDropdowns();
+      const q = document.getElementById('filter-search').value.trim().toLowerCase();
+      const month = document.getElementById('filter-month').value;
+      const exactDate = document.getElementById('filter-date').value;
+      const counselor = document.getElementById('filter-counselor').value;
+
+      const filtered = achievements
+        .filter((a) => {
+          if (q && !(a.title || '').toLowerCase().includes(q) && !(a.description || '').toLowerCase().includes(q)) return false;
+          if (month && !(a.date || '').startsWith(month)) return false;
+          if (exactDate && a.date !== exactDate) return false;
+          if (counselor && a.counselor !== counselor) return false;
+          return true;
+        })
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      document.getElementById('archive-count-pill').textContent = `${filtered.length} إنجاز`;
+      const grid = document.getElementById('archive-cards-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-12 text-center border border-slate-200 text-slate-400">
+            <i data-lucide="folder-open" class="w-10 h-10 mx-auto mb-2 text-slate-300"></i>
+            <p class="text-sm font-bold text-slate-600">لا توجد إنجازات مطابقة للبحث</p>
+          </div>`;
+      } else {
+        grid.innerHTML = filtered.map((a) => buildCardHTML(a)).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function populateCounselorSelect(selectedVal = '') {
+      const sel = document.getElementById('input-counselor-select');
+      const allNames = [...new Set([...counselors, ...achievements.map((a) => a.counselor).filter(Boolean)])];
+      sel.innerHTML = '<option value="">— اختر الموجه الطلابي —</option>' +
+        allNames.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+      if (selectedVal) sel.value = selectedVal;
+    }
+
+    function renderFormPhotos() {
+      const grid = document.getElementById('photo-preview-grid');
+      document.getElementById('photo-count-badge').textContent = `${currentFormPhotos.length} / 4 صور`;
+      grid.innerHTML = currentFormPhotos.map((src, idx) => `
+        <div class="relative rounded-xl overflow-hidden border border-slate-200 h-28 bg-slate-100">
+          <img src="${src}" alt="صورة ${idx + 1}" class="w-full h-full object-cover" />
+          <button type="button" data-remove-photo="${idx}" class="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center shadow hover:bg-red-700">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function resetForm() {
+      document.getElementById('achievement-form').reset();
+      document.getElementById('edit-id').value = '';
+      document.getElementById('form-title').textContent = 'إضافة إنجاز جديد';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+      document.getElementById('input-counselor-custom').classList.add('hidden');
+      currentFormPhotos = [];
+      renderFormPhotos();
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('input-date').value = today;
+      document.getElementById('input-day').value = getArabicDayFromDate(today);
+    }
+
+    function startEdit(id) {
+      const item = achievements.find((a) => a.id === id);
+      if (!item) return;
+      document.getElementById('detail-modal').classList.add('hidden');
+      switchView('add');
+      document.getElementById('edit-id').value = item.id;
+      document.getElementById('form-title').textContent = 'تعديل بيانات الإنجاز';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      document.getElementById('input-title').value = item.title || '';
+      document.getElementById('input-date').value = item.date || '';
+      document.getElementById('input-day').value = item.day || getArabicDayFromDate(item.date);
+      document.getElementById('input-beneficiaries').value = item.beneficiaries || 0;
+      document.getElementById('input-objectives').value = item.objectives || '';
+      document.getElementById('input-description').value = item.description || '';
+      populateCounselorSelect(item.counselor || '');
+      currentFormPhotos = [...(item.photos || [])];
+      renderFormPhotos();
+    }
+
+    function openDetailModal(id) {
+      const item = achievements.find((a) => a.id === id);
+      if (!item) return;
+      activeDetailId = id;
+      document.getElementById('modal-title').textContent = item.title;
+
+      const objectivesList = (item.objectives || '').split('\n').filter((l) => l.trim());
+      const photosHtml = (item.photos && item.photos.length)
+        ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${item.photos.map((p, i) => `
+            <div class="rounded-xl overflow-hidden border border-slate-200 h-48 bg-slate-100">
+              <img src="${p}" alt="صورة ${i + 1}" class="w-full h-full object-cover" />
+            </div>`).join('')}</div>`
+        : `<p class="text-xs text-slate-400">لا توجد صور مرفقة</p>`;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <span class="text-slate-400 block">اليوم والتاريخ</span>
+            <strong class="text-[#0b1f36]">${escapeHtml(item.day)} ${escapeHtml(item.date)}</strong>
+          </div>
+          <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
+            <span class="text-emerald-700 block">المستفيدون</span>
+            <strong class="text-[#0e7c66]">${Number(item.beneficiaries || 0)} طالب</strong>
+          </div>
+          <div class="col-span-2 bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <span class="text-slate-400 block">المنفذ / الموجه الطلابي</span>
+            <strong class="text-[#0b1f36]">${escapeHtml(item.counselor || 'غير محدد')}</strong>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-extrabold text-[#0b1f36] mb-1.5">أهداف البرنامج</h4>
+          <ul class="list-disc list-inside text-sm text-slate-700 space-y-1 bg-slate-50 p-3.5 rounded-xl">
+            ${objectivesList.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-extrabold text-[#0b1f36] mb-1.5">وصف ما تم تنفيذه</h4>
+          <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-xl">${escapeHtml(item.description)}</p>
+        </div>
+        <div>
+          <h4 class="text-sm font-extrabold text-[#0b1f36] mb-2">التوثيق المصور</h4>
+          ${photosHtml}
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function buildSingleReportHTML(item) {
+      const objectivesList = (item.objectives || '').split('\n').filter((l) => l.trim());
+      return `
+        <div style="direction: rtl; font-family: 'Cairo', Tahoma, sans-serif; color: #0b1f36;">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #0e7c66; padding-bottom: 12px; margin-bottom: 20px;">
+            <div>
+              <h2 style="margin: 0; font-size: 18px; font-weight: 800;">مدرسة القاسم بن محمد بن أبي بكر الثانوية</h2>
+              <p style="margin: 4px 0 0; font-size: 13px; color: #475569;">إدارة التوجيه الطلابي — تقرير توثيق برنامج</p>
+            </div>
+            <div style="text-align: left;">
+              <strong style="font-size: 20px; color: #0e7c66;">إنجاز</strong>
+            </div>
+          </div>
+
+          <h1 style="font-size: 20px; font-weight: 800; margin-bottom: 16px; background: #f1f5f9; padding: 10px 14px; border-right: 4px solid #0e7c66;">
+            ${escapeHtml(item.title)}
+          </h1>
+
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px;">
+            <tr>
+              <td style="border: 1px solid #cbd5e1; padding: 8px; background: #f8fafc; font-weight: bold;">اليوم والتاريخ</td>
+              <td style="border: 1px solid #cbd5e1; padding: 8px;">${escapeHtml(item.day)} — ${escapeHtml(item.date)}</td>
+              <td style="border: 1px solid #cbd5e1; padding: 8px; background: #f8fafc; font-weight: bold;">عدد المستفيدين</td>
+              <td style="border: 1px solid #cbd5e1; padding: 8px;">${Number(item.beneficiaries || 0)} طالب</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #cbd5e1; padding: 8px; background: #f8fafc; font-weight: bold;">المنفذ / الموجه الطلابي</td>
+              <td colspan="3" style="border: 1px solid #cbd5e1; padding: 8px;">${escapeHtml(item.counselor || 'غير محدد')}</td>
+            </tr>
+          </table>
+
+          <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 6px; color: #0e7c66;">أهداف البرنامج:</h3>
+            <ul style="margin: 0; padding-right: 20px; font-size: 13px; line-height: 1.8;">
+              ${objectivesList.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div style="margin-bottom: 18px;">
+            <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 6px; color: #0e7c66;">وصف ما تم تنفيذه:</h3>
+            <p style="font-size: 13px; line-height: 1.8; margin: 0;">${escapeHtml(item.description)}</p>
+          </div>
+
+          <div class="avoid-break">
+            <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 10px; color: #0e7c66;">الشواهد المصورة:</h3>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+              ${(item.photos || []).map((p) => `<img src="${p}" style="width: 100%; height: 190px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1;" />`).join('')}
+            </div>
+          </div>
+
+          <div style="margin-top: 32px; display: flex; justify-content: space-between; font-size: 13px; font-weight: bold;">
+            <div>الموجه الطلابي: ${escapeHtml(item.counselor || '..................')}</div>
+            <div>مدير المدرسة: حسن بن حسين الهاجري</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openReportPreview(id) {
+      const item = achievements.find((a) => a.id === id);
+      if (!item) return;
+      activeReportId = id;
+      const html = buildSingleReportHTML(item);
+      document.getElementById('report-preview-paper').innerHTML = html;
+      document.getElementById('print-area').innerHTML = html;
+      document.getElementById('detail-modal').classList.add('hidden');
+      document.getElementById('report-preview-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function downloadPrintableHtml(title, innerHtml) {
+      const fullDoc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>body{font-family:'Cairo',Tahoma,sans-serif;padding:24px;background:#fff;color:#0b1f36;max-width:850px;margin:0 auto;}@media print{body{padding:0;}}</style></head><body>${innerHtml}<script>window.onload=function(){setTimeout(function(){window.print();},300);};<' + '/script></body></html>`;
+      const blob = new Blob([fullDoc], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title.replace(/[^a-zA-Z0-9\u0600-\u06FF_-]+/g, '_')}.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('تم تنزيل التقرير — افتحه في سفاري للطباعة أو الحفظ PDF');
+    }
+
+    function sendReportByEmail(subject, bodyText) {
+      const recipients = [emailSettings.primary, emailSettings.school].filter((e) => e && e.trim()).join(',');
+      if (!recipients) {
+        showToast('يرجى إدخال البريد الإلكتروني أولاً من إعدادات البريد');
+        document.getElementById('drive-modal').classList.remove('hidden');
+        return;
+      }
+      const mailtoUrl = `mailto:${encodeURIComponent(recipients)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      window.location.href = mailtoUrl;
+    }
+
+    function buildAnnualReportHTML() {
+      const sorted = [...achievements].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      const totalBeneficiaries = sorted.reduce((s, a) => s + (Number(a.beneficiaries) || 0), 0);
+      const totalPhotos = sorted.reduce((s, a) => s + (a.photos ? a.photos.length : 0), 0);
+
+      return `
+        <div style="direction: rtl; font-family: 'Cairo', Tahoma, sans-serif; color: #0b1f36;">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #0e7c66; padding-bottom: 14px; margin-bottom: 20px;">
+            <div>
+              <h2 style="margin: 0; font-size: 20px; font-weight: 800;">مدرسة القاسم بن محمد بن أبي بكر الثانوية</h2>
+              <p style="margin: 4px 0 0; font-size: 13px; color: #475569;">التقرير الختامي لإنجازات التوجيه الطلابي خلال العام الدراسي</p>
+            </div>
+            <div style="text-align: left;">
+              <strong style="font-size: 22px; color: #0e7c66;">إنجاز</strong>
+              <div style="font-size: 11px; color: #64748b;">تاريخ الاستخراج: ${new Date().toISOString().slice(0, 10)}</div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px;">
+            <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; text-align: center;">
+              <div style="font-size: 22px; font-weight: 800; color: #0b1f36;">${sorted.length}</div>
+              <div style="font-size: 12px; color: #475569;">إجمالي البرامج المنفذة</div>
+            </div>
+            <div style="background: #e6f5f1; border: 1px solid #99d5c9; border-radius: 10px; padding: 12px; text-align: center;">
+              <div style="font-size: 22px; font-weight: 800; color: #0e7c66;">${totalBeneficiaries}</div>
+              <div style="font-size: 12px; color: #0e7c66;">إجمالي الطلاب المستفيدين</div>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; text-align: center;">
+              <div style="font-size: 22px; font-weight: 800; color: #112d4e;">${totalPhotos}</div>
+              <div style="font-size: 12px; color: #475569;">إجمالي الصور الموثقة</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 10px; color: #0b1f36;">سجل البرامج والمبادرات المنفذة</h3>
+          <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 24px;">
+            <thead>
+              <tr style="background: #0b1f36; color: #ffffff;">
+                <th style="padding: 8px; border: 1px solid #0b1f36;">م</th>
+                <th style="padding: 8px; border: 1px solid #0b1f36;">اسم البرنامج / المبادرة</th>
+                <th style="padding: 8px; border: 1px solid #0b1f36;">التاريخ</th>
+                <th style="padding: 8px; border: 1px solid #0b1f36;">المستفيدون</th>
+                <th style="padding: 8px; border: 1px solid #0b1f36;">المنفذ</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sorted.length ? sorted.map((a, idx) => `
+                <tr>
+                  <td style="padding: 7px; border: 1px solid #cbd5e1; text-align: center;">${idx + 1}</td>
+                  <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold;">${escapeHtml(a.title)}</td>
+                  <td style="padding: 7px; border: 1px solid #cbd5e1; text-align: center;">${escapeHtml(a.date)}</td>
+                  <td style="padding: 7px; border: 1px solid #cbd5e1; text-align: center;">${Number(a.beneficiaries || 0)}</td>
+                  <td style="padding: 7px; border: 1px solid #cbd5e1;">${escapeHtml(a.counselor || '—')}</td>
+                </tr>
+              `).join('') : `<tr><td colspan="5" style="padding: 16px; text-align: center; color: #64748b;">لا توجد برامج مسجلة</td></tr>`}
+            </tbody>
+          </table>
+
+          <div style="margin-top: 30px; display: flex; justify-content: space-between; font-size: 13px; font-weight: bold;">
+            <div>فريق التوجيه الطلابي</div>
+            <div>مدير المدرسة: حسن بن حسين الهاجري</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAnnualReport() {
+      document.getElementById('annual-report-preview').innerHTML = buildAnnualReportHTML();
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadAllData();
+      resetForm();
+      renderDashboard();
+      lucide.createIcons();
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.view === 'add' && !document.getElementById('edit-id').value) {
+            resetForm();
+          }
+          switchView(btn.dataset.view);
+        });
+      });
+
+      document.getElementById('brand-home-btn').addEventListener('click', () => switchView('dashboard'));
+      document.getElementById('dash-add-btn').addEventListener('click', () => { resetForm(); switchView('add'); });
+      document.getElementById('dash-view-all-btn').addEventListener('click', () => switchView('archive'));
+
+      document.getElementById('clear-sample-btn').addEventListener('click', async () => {
+        achievements = achievements.filter((a) => !a.isSample);
+        await persistAll();
+        renderDashboard();
+        showToast('تم مسح البيانات التجريبية بنجاح');
+      });
+
+      document.getElementById('input-date').addEventListener('change', (e) => {
+        document.getElementById('input-day').value = getArabicDayFromDate(e.target.value);
+      });
+
+      document.getElementById('toggle-new-counselor-btn').addEventListener('click', () => {
+        const customInput = document.getElementById('input-counselor-custom');
+        customInput.classList.toggle('hidden');
+        if (!customInput.classList.contains('hidden')) customInput.focus();
+      });
+
+      document.getElementById('input-photos').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        const remaining = 4 - currentFormPhotos.length;
+        if (remaining <= 0) {
+          showToast('الحد الأقصى 4 صور لكل إنجاز');
+          return;
+        }
+        const toProcess = files.slice(0, remaining);
+        for (const f of toProcess) {
+          const compressed = await compressImage(f);
+          currentFormPhotos.push(compressed);
+        }
+        e.target.value = '';
+        renderFormPhotos();
+      });
+
+      document.getElementById('photo-preview-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-photo]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.removePhoto);
+        currentFormPhotos.splice(idx, 1);
+        renderFormPhotos();
+      });
+
+      document.getElementById('achievement-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('edit-id').value;
+        const customCounselor = document.getElementById('input-counselor-custom').value.trim();
+        const selectedCounselor = document.getElementById('input-counselor-select').value.trim();
+        const finalCounselor = customCounselor || selectedCounselor || 'غير محدد';
+
+        if (customCounselor && !counselors.includes(customCounselor)) {
+          counselors.push(customCounselor);
+        }
+
+        const existing = editId ? achievements.find((a) => a.id === editId) : null;
+        const record = {
+          id: editId || ('injaz-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+          isSample: false,
+          title: document.getElementById('input-title').value.trim(),
+          date: document.getElementById('input-date').value,
+          day: document.getElementById('input-day').value,
+          beneficiaries: Number(document.getElementById('input-beneficiaries').value) || 0,
+          counselor: finalCounselor,
+          objectives: document.getElementById('input-objectives').value.trim(),
+          description: document.getElementById('input-description').value.trim(),
+          photos: [...currentFormPhotos],
+          createdAt: existing ? existing.createdAt : Date.now()
+        };
+
+        if (editId) {
+          achievements = achievements.map((a) => (a.id === editId ? record : a));
+          showToast('تم تحديث الإنجاز بنجاح');
+        } else {
+          achievements.unshift(record);
+          showToast('تم حفظ الإنجاز في الأرشيف');
+        }
+
+        await persistItem(record);
+        saveFallback();
+        resetForm();
+        switchView('archive');
+        openReportPreview(record.id);
+      });
+
+      document.getElementById('reset-form-btn').addEventListener('click', resetForm);
+      document.getElementById('cancel-edit-btn').addEventListener('click', () => {
+        resetForm();
+        switchView('archive');
+      });
+
+      ['filter-search', 'filter-month', 'filter-date', 'filter-counselor'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderArchive);
+        document.getElementById(id).addEventListener('change', renderArchive);
+      });
+      document.getElementById('clear-filters-btn').addEventListener('click', () => {
+        document.getElementById('filter-search').value = '';
+        document.getElementById('filter-month').value = '';
+        document.getElementById('filter-date').value = '';
+        document.getElementById('filter-counselor').value = '';
+        renderArchive();
+      });
+
+      document.addEventListener('click', (e) => {
+        const reportEl = e.target.closest('[data-report-id]');
+        if (reportEl) {
+          openReportPreview(reportEl.dataset.reportId);
+          return;
+        }
+        const openEl = e.target.closest('[data-open-id]');
+        if (openEl) {
+          openDetailModal(openEl.dataset.openId);
+          return;
+        }
+        const editEl = e.target.closest('[data-edit-id]');
+        if (editEl) {
+          startEdit(editEl.dataset.editId);
+          return;
+        }
+        const delEl = e.target.closest('[data-delete-id]');
+        if (delEl) {
+          const targetId = delEl.dataset.deleteId;
+          pendingConfirmAction = async () => {
+            achievements = achievements.filter((a) => a.id !== targetId);
+            await removeItemFromDB(targetId);
+            document.getElementById('detail-modal').classList.add('hidden');
+            renderDashboard();
+            renderArchive();
+            showToast('تم حذف الإنجاز');
+          };
+          document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('close-detail-modal').addEventListener('click', () => {
+        document.getElementById('detail-modal').classList.add('hidden');
+      });
+      document.getElementById('modal-edit-btn').addEventListener('click', () => {
+        if (activeDetailId) startEdit(activeDetailId);
+      });
+      document.getElementById('modal-delete-btn').addEventListener('click', () => {
+        if (!activeDetailId) return;
+        const targetId = activeDetailId;
+        pendingConfirmAction = async () => {
+          achievements = achievements.filter((a) => a.id !== targetId);
+          await removeItemFromDB(targetId);
+          document.getElementById('detail-modal').classList.add('hidden');
+          renderDashboard();
+          renderArchive();
+          showToast('تم حذف الإنجاز');
+        };
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      });
+      document.getElementById('modal-print-btn').addEventListener('click', () => {
+        if (activeDetailId) openReportPreview(activeDetailId);
+      });
+
+      document.getElementById('close-report-preview-modal').addEventListener('click', () => {
+        document.getElementById('report-preview-modal').classList.add('hidden');
+      });
+      document.getElementById('report-print-btn').addEventListener('click', () => {
+        if (activeReportId) {
+          const item = achievements.find((a) => a.id === activeReportId);
+          if (item) document.getElementById('print-area').innerHTML = buildSingleReportHTML(item);
+        }
+        setTimeout(() => window.print(), 150);
+      });
+      document.getElementById('report-download-btn').addEventListener('click', () => {
+        const item = achievements.find((a) => a.id === activeReportId);
+        if (!item) return;
+        downloadPrintableHtml(`تقرير-${item.title}`, buildSingleReportHTML(item));
+      });
+      document.getElementById('report-email-btn').addEventListener('click', () => {
+        const item = achievements.find((a) => a.id === activeReportId);
+        if (!item) return;
+        const body = `مدرسة القاسم بن محمد بن أبي بكر الثانوية - التوجيه الطلابي\n` +
+          `تقرير برنامج: ${item.title}\n` +
+          `اليوم والتاريخ: ${item.day} ${item.date}\n` +
+          `عدد المستفيدين: ${item.beneficiaries} طالب\n` +
+          `الموجه الطلابي: ${item.counselor}\n\n` +
+          `أهداف البرنامج:\n${item.objectives}\n\n` +
+          `وصف التنفيذ:\n${item.description}`;
+        sendReportByEmail(`تقرير إنجاز: ${item.title}`, body);
+      });
+
+      document.getElementById('download-annual-btn').addEventListener('click', () => {
+        downloadPrintableHtml('التقرير_الختامي_للتوجيه_الطلابي', buildAnnualReportHTML());
+      });
+      document.getElementById('email-annual-btn').addEventListener('click', () => {
+        const totalBen = achievements.reduce((s, a) => s + (Number(a.beneficiaries) || 0), 0);
+        const lines = achievements.map((a, i) => `${i + 1}. ${a.title} (${a.date}) - ${a.beneficiaries} مستفيد - ${a.counselor}`).join('\n');
+        const body = `مدرسة القاسم بن محمد بن أبي بكر الثانوية\n` +
+          `التقرير الختامي لإنجازات التوجيه الطلابي\n` +
+          `إجمالي البرامج: ${achievements.length} | إجمالي المستفيدين: ${totalBen}\n\n` +
+          `قائمة البرامج:\n${lines}`;
+        sendReportByEmail('التقرير الختامي لإنجازات التوجيه الطلابي - مدرسة القاسم', body);
+      });
+
+      document.getElementById('save-email-settings-btn').addEventListener('click', () => {
+        emailSettings.primary = document.getElementById('setting-primary-email').value.trim();
+        emailSettings.school = document.getElementById('setting-school-email').value.trim();
+        try { localStorage.setItem(LS_EMAILS_KEY, JSON.stringify(emailSettings)); } catch (e) {}
+        showToast('تم حفظ إعدادات البريد الإلكتروني بنجاح');
+      });
+
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+        pendingConfirmAction = null;
+        document.getElementById('confirm-modal').classList.add('hidden');
+      });
+      document.getElementById('confirm-ok-btn').addEventListener('click', async () => {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        if (pendingConfirmAction) {
+          await pendingConfirmAction();
+          pendingConfirmAction = null;
+        }
+      });
+
+      document.getElementById('print-annual-btn').addEventListener('click', () => {
+        document.getElementById('print-area').innerHTML = buildAnnualReportHTML();
+        setTimeout(() => window.print(), 150);
+      });
+
+      const openDriveModal = () => {
+        document.getElementById('setting-primary-email').value = emailSettings.primary || '';
+        document.getElementById('setting-school-email').value = emailSettings.school || '';
+        document.getElementById('setting-drive-webhook').value = emailSettings.driveWebhook || '';
+        document.getElementById('drive-modal').classList.remove('hidden');
+      };
+
+      const APPS_SCRIPT_CODE = `function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var folderName = "أرشيف إنجاز - التوجيه الطلابي";
+  var folders = DriveApp.getFoldersByName(folderName);
+  var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
+  var fileName = (data.fileName || "تقرير-إنجاز") + ".html";
+  folder.createFile(fileName, data.htmlContent, MimeType.HTML);
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+      document.getElementById('copy-apps-script-btn').addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(APPS_SCRIPT_CODE);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = APPS_SCRIPT_CODE;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast('تم نسخ كود Google Apps Script بنجاح');
+        } catch (err) {
+          showToast('تعذر النسخ التلقائي');
+        }
+      });
+
+      document.getElementById('save-drive-webhook-btn').addEventListener('click', () => {
+        emailSettings.driveWebhook = document.getElementById('setting-drive-webhook').value.trim();
+        try { localStorage.setItem(LS_EMAILS_KEY, JSON.stringify(emailSettings)); } catch (e) {}
+        showToast('تم حفظ رابط مجلد Google Drive بنجاح');
+      });
+
+      document.getElementById('report-drive-save-btn').addEventListener('click', async () => {
+        const item = achievements.find((a) => a.id === activeReportId);
+        if (!item) return;
+        const htmlContent = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${escapeHtml(item.title)}</title></head><body style="font-family:Tahoma,sans-serif;padding:24px;">${buildSingleReportHTML(item)}</body></html>`;
+        if (!emailSettings.driveWebhook) {
+          showToast('الرجاء لصق رابط Apps Script أولاً لحفظه تلقائياً في مجلد القاسم');
+          openDriveModal();
+          return;
+        }
+        try {
+          await fetch(emailSettings.driveWebhook, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ fileName: `تقرير-${item.title}-${item.date}`, htmlContent })
+          });
+          showToast('تم إرسال التقرير إلى مجلد أرشيف إنجاز في Google Drive');
+        } catch (err) {
+          showToast('تعذر الاتصال بمجلد Drive، تم تنزيل التقرير محلياً');
+          downloadPrintableHtml(`تقرير-${item.title}`, buildSingleReportHTML(item));
+        }
+      });
+      document.getElementById('open-drive-modal-btn').addEventListener('click', openDriveModal);
+      document.getElementById('dash-drive-btn').addEventListener('click', openDriveModal);
+      document.getElementById('close-drive-modal').addEventListener('click', () => {
+        document.getElementById('drive-modal').classList.add('hidden');
+      });
+
+      document.getElementById('export-backup-btn').addEventListener('click', async () => {
+        const payload = {
+          app: 'Injaz-Counseling-Archive',
+          school: 'مدرسة القاسم بن محمد بن أبي بكر الثانوية',
+          exportedAt: new Date().toISOString(),
+          counselors,
+          achievements
+        };
+        const fileName = `injaz-archive-${new Date().toISOString().slice(0, 10)}.json`;
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+
+        if (navigator.share && navigator.canShare) {
+          try {
+            const file = new File([blob], fileName, { type: 'application/json' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                title: 'نسخة أرشيف إنجاز الاحتياطية'
+              });
+              showToast('تمت مشاركة ملف النسخة الاحتياطية بنجاح');
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('تم تنزيل ملف النسخة الاحتياطية — يمكنك رفعه إلى Google Drive');
+      });
+
+      document.getElementById('import-backup-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (!Array.isArray(data.achievements)) {
+              showToast('ملف النسخة الاحتياطية غير صالح');
+              return;
+            }
+            const existingIds = new Set(achievements.map((x) => x.id));
+            let added = 0;
+            data.achievements.forEach((item) => {
+              if (!existingIds.has(item.id)) {
+                achievements.push(item);
+                added++;
+              }
+            });
+            if (Array.isArray(data.counselors)) {
+              counselors = [...new Set([...counselors, ...data.counselors])];
+            }
+            await persistAll();
+            document.getElementById('drive-modal').classList.add('hidden');
+            renderDashboard();
+            renderArchive();
+            showToast(`تمت استعادة البيانات بنجاح (${added} إنجاز جديد)`);
+          } catch (err) {
+            showToast('تعذر قراءة ملف النسخة الاحتياطية');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+    });
+  </script>
+</body>
+</html>
